@@ -2,7 +2,7 @@
 
 Kaydırmalı yapboz: dört gri üçgeni kaydır, boş yeri iki kareye ayır, a² + b² = c² bağıntısını kendin bul.
 
-**Dene:** https://KULLANICI_ADI.github.io/pisagor/
+**Dene:** https://cepbilim.github.io/pisagor/
 
 ## Nasıl oynanır?
 
