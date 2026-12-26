@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Pisagor'u kendin bul</title>
+<meta name="claude:search" content="Pisagor bağıntısını sürükleyerek gösteren etkileşimli matematik sayfası. Kaydırmalı yapboz gibi: öğrenci dört gri dik üçgeni büyük karenin içinde çizgi boyunca kaydırır, üçgenler birbirinin üstünden geçemez, boş yerin c kareden a kare artı b kareye dönüştüğünü görür. Kenar uzunlukları sürgülerle değişir. CepBilim, TYT matematik.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Dört üçgeni kaydır, a² + b² = c² bağıntısını kendin bul.">
+<style>
+:root{color-scheme:light;--bg:#f1e6c8;--ink:#191919;--red:#c01722;--blue:#1946b9;--taban:#fff;--gray:#a9adb3;--ust:#c6cace;--line:#a99f84}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Arial,"Liberation Sans",Helvetica,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:20px 16px 32px;display:grid;gap:12px 40px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:0;color:var(--red)}
+p{margin:0}
+button{font:bold 16px Arial,sans-serif;min-height:46px;padding:0 18px;border-radius:8px;border:2px solid var(--blue);background:none;color:var(--blue);cursor:pointer}
+button.ana{background:var(--blue);color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(min-width:820px){main{grid-template-columns:minmax(0,1fr) 380px;align-content:start}#sahne{grid-row:1/span 3}}
+@media(max-width:819px){#ust{order:-1}#sahne{max-width:520px;width:100%;margin:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<section id="ust"><h1>Pisagor'u kendin bul</h1><p style="margin-top:8px">Kaydırmalı yapboz: üçgenler kayar ama birbirinin üstünden geçemez. Boş yeri <b>iki kareye</b> ayır.</p></section>
+<style>#sahne svg{display:block;width:100%;height:auto;overflow:visible}
+.u{fill:var(--gray);stroke:#6d7278;stroke-width:3;filter:drop-shadow(0 5px 5px #0005);stroke-linejoin:round;cursor:grab;touch-action:none;outline:none}
+.u:focus-visible{stroke:var(--blue);stroke-width:9}.u.tut{cursor:grabbing;filter:drop-shadow(0 12px 10px #0006)}.ust{fill:var(--ust);pointer-events:none}
+svg text{font:bold 44px Arial,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.kare{fill:none;stroke:var(--red);stroke-width:7;pointer-events:none}.b{fill:var(--blue)}.r{fill:var(--red)}</style>
+<section id="sahne"><svg id="s" viewBox="-34 -34 1008 1008" role="group" aria-label="Büyük kare ve içinde dört dik üçgen"></svg></section>
+<style>#durum{min-height:5.6em}#durum strong{display:block;font-size:28px;line-height:1.25;color:var(--red)}
+.dug{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}</style>
+<section><div id="durum" aria-live="polite"></div>
+<div class="dug"><button class="ana" id="goster">Bana göster</button><button id="bas">Baştan</button></div></section>
+<style>#ayar label{display:grid;grid-template-columns:4.2em 1fr;align-items:center;gap:10px;min-height:46px;font-weight:bold;color:var(--blue)}
+input{width:100%;height:32px;accent-color:var(--blue);margin:0;touch-action:pan-y}#c{font-weight:bold;font-size:19px;margin-top:6px}</style>
+<section id="ayar"><p>Üçgeni değiştir. Hangi sayılarda <b>c tam sayı</b> oluyor?</p>
+<label for="ka"><span id="ya"></span><input type="range" id="ka" min="3" max="15" value="3"></label>
+<label for="kb"><span id="yb"></span><input type="range" id="kb" min="3" max="15" value="4"></label>
+<p id="c"></p></section>
+</main>
+<style>#alt{border-top:1px solid var(--line)}#alt>div{max-width:1040px;margin:auto;padding:24px 16px 40px;display:grid;gap:10px;max-inline-size:1040px}h2{font-size:24px;margin:0;color:var(--red)}#alt p{max-width:64ch}a{color:var(--blue);font-weight:bold}</style>
+<section id="alt"><div><h2>Neden oluyor?</h2>
+<p>Büyük kare hep aynı. Dört plastik üçgen de aynı, yalnız yerleri değişiyor. O zaman üçgenlerden artan boş yer da değişemez.</p>
+<p>Başta boş yer, kenarı c olan bir kare: c². Kaydırınca kenarları a ve b olan iki kare: a² + b². Alan aynı olduğuna göre <b>a² + b² = c²</b>.</p>
+<p>Ortadaki şekil neden kare? Dört kenarı da c. Köşesinde iki dar açı var, toplamları 90°. 180°'den geriye yine 90° kalır.</p>
+<p><a href="https://www.youtube.com/@CepBilim">CepBilim: bir dakikada bir TYT matematik sorusu</a></p></div></section>
+<script>{
+const $=i=>document.getElementById(i),T=940,NS='http://www.w3.org/2000/svg',AD=['LL','UL','LR','UR'];
+let a=3,b=4,yer={},bitti=false,oynuyor=0;
+const N=()=>a+b,k=()=>T/N();
+// her üçgen: kutusunun sol üst köşesi (birim) ve kutu içindeki köşeleri
+const kutu=n=>n==='UL'||n==='LR'?[a,b]:[b,a];
+const kose=n=>({UL:[[0,0],[a,0],[0,b]],LR:[[a,b],[a,0],[0,b]],UR:[[b,0],[0,0],[b,a]],LL:[[0,a],[b,a],[0,0]]})[n];
+const ilk=()=>({UL:[0,0],UR:[a,0],LR:[b,a],LL:[0,b]});
+const aday=n=>n==='UL'||n==='LR'?[[0,b],[0,a]]:[[0,a],[0,b]];
+const nokta=n=>kose(n).map(([x,y])=>[x+yer[n][0],y+yer[n][1]]);
+const ayni=(p,q)=>Math.abs(p[0]-q[0])<1e-6&&Math.abs(p[1]-q[1])<1e-6;
+const el=(t,o={},m)=>{const e=document.createElementNS(NS,t);for(const i in o)e.setAttribute(i,o[i]);if(m!=null)e.textContent=m;return e};
+const say=x=>Number.isInteger(x)?String(x):x.toFixed(2).replace('.',',');
+// dışbükey iki çokgenin kesişim alanı
+const alan=p=>p.reduce((t,q,i)=>{const r=p[(i+1)%p.length];return t+q[0]*r[1]-r[0]*q[1]},0)/2;
+const yon=p=>alan(p)<0?[...p].reverse():p;
+function kesis(p,q){p=yon(p);q=yon(q);
+ for(let i=0;i<3&&p.length;i++){const A=q[i],B=q[(i+1)%3],f=v=>(B[0]-A[0])*(v[1]-A[1])-(B[1]-A[1])*(v[0]-A[0]),o=[];
+  p.forEach((u,j)=>{const v=p[(j+1)%p.length],x=f(u),y=f(v);if(x>=0)o.push(u);if(x*y<0){const t=x/(x-y);o.push([u[0]+t*(v[0]-u[0]),u[1]+t*(v[1]-u[1])])}});p=o}
+ return p.length>2?Math.abs(alan(p)):0}
+const serbest=n=>{const p=nokta(n);return AD.every(m=>m===n||kesis(p,nokta(m))<N()*N()*1e-8)};
+// raylar: üçgenin gidebildiği dört durak, kenar boyunca dört yol ve köşeden köşeye bir yol
+const yollar=n=>{const[x,y]=aday(n),s=ilk()[n],o=[x[0]+x[1]-s[0],y[0]+y[1]-s[1]],p=[s[0],o[1]],q=[o[0],s[1]];return[[s,p],[p,o],[o,q],[q,s],[s,o]]};
+function izd(p,[A,B]){const d=[B[0]-A[0],B[1]-A[1]],l=d[0]**2+d[1]**2;if(!l)return[A,Math.hypot(p[0]-A[0],p[1]-A[1])];
+ const t=Math.max(0,Math.min(1,((p[0]-A[0])*d[0]+(p[1]-A[1])*d[1])/l)),z=[A[0]+t*d[0],A[1]+t*d[1]];return[z,Math.hypot(p[0]-z[0],p[1]-z[1])]}
+// parçayı hedefe doğru ray üzerinde küçük adımlarla götür; öbür üçgene değince durur
+function kaydir(n,q){const h=N()/90,uz=p=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+ for(let i=0;i<260;i++){const p=yer[n],simdi=uz(p);let en=null,ed=simdi-1e-7;
+  for(const y of yollar(n)){if(izd(p,y)[1]>1e-6)continue;const[z]=izd(q,y),l=Math.hypot(z[0]-p[0],z[1]-p[1]);if(l<1e-9)continue;
+   const f=Math.min(1,h/l),v=[p[0]+(z[0]-p[0])*f,p[1]+(z[1]-p[1])*f],d=uz(v);if(d>=ed)continue;
+   yer[n]=v;if(serbest(n)){en=v;ed=d}yer[n]=p}
+  if(!en)return;yer[n]=en}}
+const dik=(p,w,q,h)=>p[0]<q[0]+h[0]-1e-6&&q[0]<p[0]+w[0]-1e-6&&p[1]<q[1]+h[1]-1e-6&&q[1]<p[1]+w[1]-1e-6;
+function cozum(){ // iki dikdörtgen oluştu ve çakışmıyorsa kalan iki karenin yerini bul
+ if(!ayni(yer.UL,yer.LR)||!ayni(yer.UR,yer.LL)||dik(yer.UL,[a,b],yer.UR,[b,a]))return null;
+ const bos=(s,ks)=>ks.flatMap(x=>ks.map(y=>[x,y])).filter(p=>!dik(p,[s,s],yer.UL,[a,b])&&!dik(p,[s,s],yer.UR,[b,a]));
+ for(const A of bos(a,[0,b]))for(const B of bos(b,[0,a]))if(!dik(A,[a,a],B,[b,b]))return[A,B];return null}
+const svg=$('s'),zemin=el('rect',{width:T,height:T,fill:'var(--taban)'}),yazi=el('g'),P={},U={};
+svg.append(el('rect',{x:-24,y:-24,width:T+48,height:T+48,rx:26,fill:'#d9d3c3',stroke:'var(--line)','stroke-width':3}),zemin);
+AD.forEach((n,i)=>{const p=P[n]=el('polygon',{class:'u',tabindex:0,role:'button','aria-label':`${i+1}. üçgen. Ok tuşlarıyla kaydır.`});svg.append(p,U[n]=el('polygon',{class:'ust'}));
+ let bas=null;const un=e=>{const m=svg.getScreenCTM().inverse(),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);return[q.x/k(),q.y/k()]};
+ p.addEventListener('pointerdown',e=>{oynuyor++;p.setPointerCapture(e.pointerId);const q=un(e);bas=[q[0]-yer[n][0],q[1]-yer[n][1],[...yer[n]]];p.classList.add('tut')});
+ p.addEventListener('pointermove',e=>{if(!bas)return;const q=un(e),h=[q[0]-bas[0],q[1]-bas[1]];kaydir(n,h);capraz(n,bas[2],h);ciz()});
+ p.addEventListener('touchstart',e=>e.preventDefault(),{passive:false}); // telefon bunu sayfa kaydırma sanmasın
+ const birak=()=>{if(!bas)return;bas=null;p.classList.remove('tut');otur(n);ciz()};
+ p.addEventListener('pointerup',birak);p.addEventListener('pointercancel',birak);
+ p.addEventListener('keydown',e=>{const o={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[1,-1],ArrowDown:[1,1]}[e.key];if(!o)return;e.preventDefault();oynuyor++;
+  const p=yer[n];let en=null,ed=.05;for(const y of yollar(n))if(izd(p,y)[1]<1e-6)for(const u of y){const l=Math.hypot(u[0]-p[0],u[1]-p[1]);if(l<1e-6)continue;const g=(u[o[0]]-p[o[0]])*o[1]/l;yer[n]=p;kaydir(n,u);if(ayni(yer[n],u)&&g>ed){ed=g;en=u}}
+  yer[n]=en||p;ciz()})});
+svg.append(yazi);
+function otur(n){const p=yer[n];let en=null,m=1e9;for(const u of yollar(n).flat()){const l=Math.hypot(u[0]-p[0],u[1]-p[1]);if(l>=m)continue;yer[n]=p;kaydir(n,u);if(ayni(yer[n],u)){m=l;en=u}}yer[n]=en||p}
+// parmak tam çapraz gitmese de üçgen çapraz rayda onunla birlikte ilerlesin
+function capraz(n,p0,q){const Y=yollar(n)[4],[S,O]=Y;if(izd(p0,Y)[1]>1e-6||izd(yer[n],Y)[1]>1e-6)return;
+ const D=[O[0]-S[0],O[1]-S[1]],t0=(p0[0]-S[0])/D[0],t1=(yer[n][0]-S[0])/D[0],o=[(q[0]-p0[0])/D[0],(q[1]-p0[1])/D[1]],d=Math.abs(o[0])>Math.abs(o[1])?o[0]:o[1];
+ const t=Math.max(0,Math.min(1,t0+d));if((t-t0)*(t1-t0)<=0||Math.abs(t-t0)<=Math.abs(t1-t0))return;
+ kaydir(n,[S[0]+D[0]*t,S[1]+D[1]*t])}
+let sonDurum='',bulunan=new Set();const TUM=12;
+function ciz(){const u=k();const pt=l=>l.map(q=>q.map(v=>(v*u).toFixed(1)).join()).join(' ');
+ for(const n of AD){const l=nokta(n);P[n].setAttribute('points',pt(l));
+  // plastik parçanın üst yüzü: iç teğet çemberin merkezine doğru biraz küçük üçgen
+  const c=Math.hypot(a,b),ku=[c,0,0].map((_,i)=>{const A=l[(i+1)%3],B=l[(i+2)%3];return Math.hypot(A[0]-B[0],A[1]-B[1])}),t=a+b+c,m=[0,1].map(j=>l.reduce((v,q,i)=>v+q[j]*ku[i],0)/t),e=Math.max(.3,1-13/(a*b/t*u));
+  U[n].setAttribute('points',pt(l.map(q=>[m[0]+(q[0]-m[0])*e,m[1]+(q[1]-m[1])*e])))}
+ const i0=ilk(),bas=AD.every(n=>ayni(yer[n],i0[n])),c=cozum(),t=[],c2=a*a+b*b;
+ const yaz=(x,y,m,s,f)=>{const e=el('text',{x:x*u,y:y*u,class:s},m);if(f)e.style.fontSize=f+'px';t.push(e)};
+  // kenar harfleri üçgenle birlikte gider
+ const ic=a*b/(a+b+Math.hypot(a,b)),hb=Math.max(28,Math.min(48,ic*u*.38)),g=(hb*.62+8)/u;
+ for(const n of AD){const[R,A,B]=nokta(n),[h1,h2]=n==='UL'?['a','b']:['b','a'];
+  for(const[P1,P2,Z,h]of[[R,A,B,h1],[R,B,A,h2],[A,B,R,'c']]){const x=(P1[0]+P2[0])/2,y=(P1[1]+P2[1])/2,L=Math.hypot(P2[0]-P1[0],P2[1]-P1[1]);let nx=-(P2[1]-P1[1])/L,ny=(P2[0]-P1[0])/L;if(nx*(Z[0]-x)+ny*(Z[1]-y)<0){nx=-nx;ny=-ny}
+   yaz(x+nx*g,y+ny*g,h,h==='c'?'r':'b',hb)}}
+ if(bas){yaz(N()/2,N()/2,'c²','r',Math.min(90,Math.sqrt(c2)*u*.4))}
+ if(c){const[A,B]=c;for(const[q,w]of[[A,a],[B,b]])t.push(el('rect',{class:'kare',x:q[0]*u,y:q[1]*u,width:w*u,height:w*u}));yaz(A[0]+a/2,A[1]+a/2,'a²','r',Math.min(90,a*u*.55));yaz(B[0]+b/2,B[1]+b/2,'b²','r',Math.min(90,b*u*.55))}
+ yazi.replaceChildren(...t);
+ if(c)bulunan.add([yer.UL,yer.UR].map(q=>q.map(v=>v>1e-6?1:0).join('')).join(' '));
+ const nb=bulunan.size;
+ const d=c?`<strong>Buldun: a² + b² = c²</strong>${a*a} + ${b*b} = ${c2}. Boş yer hiç değişmedi. ${a===b?'':nb<TUM?`<b>Bulduğun çözüm: ${nb} / ${TUM}.</b> Baştan başla, başka yol ara.`:`<b>On iki çözümün on ikisini de buldun!</b>`}`
+  :bas?`<strong>Boş yer: c² = ${c2}</strong>Kenarı c olan bir kare. Bir üçgeni tut: hangi yöne kayabiliyor?`
+  :`<strong>Boş yer: hâlâ ${c2}</strong>Şekli değişti, büyüklüğü değişmedi. İki kare çıkana kadar devam et.`;
+ if(d!==sonDurum)$('durum').innerHTML=sonDurum=d;
+ $('ya').textContent='a = '+a;$('yb').textContent='b = '+b;const cc=Math.sqrt(c2);
+ $('c').textContent=Number.isInteger(cc)?`c = ${cc}, tam sayı! ${[a,b].sort((x,y)=>x-y).join('-')}-${cc} üçgeni.`:`c = √${c2}, yaklaşık ${say(cc)}`;
+ $('c').style.color=Number.isInteger(cc)?'var(--red)':''}
+function basa(){oynuyor++;yer=ilk();ciz()}
+$('bas').onclick=basa;
+$('goster').onclick=async()=>{basa();const no=oynuyor,H={LL:[a,0],UL:[0,a],LR:[0,a]},az=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ for(const n of['LL','UL','LR']){const s=[...yer[n]],h=H[n];
+  if(!az){let t0;await new Promise(r=>{const f=t=>{if(no!==oynuyor)return r();t0??=t;const q=Math.min(1,(t-t0)/1100),e=q*q*(3-2*q);yer[n]=[0,1].map(i=>s[i]+(h[i]-s[i])*e);ciz();q<1?requestAnimationFrame(f):setTimeout(r,250)};requestAnimationFrame(f)})}
+  if(no!==oynuyor)return;yer[n]=[...h];ciz()}};
+for(const[i,f]of[['ka',v=>a=v],['kb',v=>b=v]])$(i).addEventListener('input',e=>{f(+e.target.value);bulunan.clear();basa()});
+a=+$('ka').value;b=+$('kb').value;basa();
+}</script>
+</body></html>
